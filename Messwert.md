@@ -3,7 +3,7 @@
 ### Es sollen mehrere Klassen geschrieben werden, um Messwerte zu speichern und auszugeben. 
 
 ## A:
-Entwickeln Sie die Klassen Messwert und TemperaturMessreihe, sowie ein Enum Skala.
+Entwickeln Sie die Klassen Messwert,Temperatur und TemperaturMessreihe, sowie ein Enum Skala.
 
 Die Klasse Messwert soll folgende Kriterien erfüllen:
 •  Eine Klassenvariable anzahlMesswerte vom Typ int soll die Anzahl der Messwerte
@@ -23,11 +23,21 @@ GregorianCalendar sowie messwertID vom Typ UUID enthalten.
 
 •  Die Klasse soll das IMesswert Interface implementieren
 
+Das Enum Skala soll die Werte CELSIUS,KELVIN und FAHRENHEIT enthalten.
+
+
+Die Klass Temperatur soll von der Klasse Messwert erben und im paket temperaturmessung enthalten sein.
+Sie soll zusätzlich zu den geerbten Methoden und Felder der Oberklasse folgendes enthalten:
+
+* Ein Feld skala vom Typ Skala (nur lesbar)
+* Ein Feld isValidated vom Typ boolean (Les-/Schreibbar) 
+* Überschreibung von ToString
+
 
 Die Klasse TemperaturMessreihe wird von der Klasse Messreihe abgeleitet und
 befindet sich im Paket temperaturmessung und implementiert das Interface ICloneable.
 
-### Überschreiben sie die geerbte Methode Object.clone um ein angemessenes Verhalten zu erzeugen.
+Überschreiben sie die geerbte Methode Object.clone um ein angemessenes Verhalten zu erzeugen.
 
 Sie soll folgende Datenfelder und Methoden erhalten:
 • Skala temperaturEinheit
@@ -42,9 +52,10 @@ Sie soll folgende Datenfelder und Methoden erhalten:
   Die Methode soll die verwendete Temperaturskala (z. B. °C) und alle gespeicherten
   Messwerte auf der Konsole ausgeben. Sie stellt eine alternative zur ToString Methode dar.
 
+Zu beachten: Die geerbte Methode von Messreihe addMesswert(double messwert, GregorianCalendar datum) muss in der Unterklasse implementiert werden. Da die Klasse Messwert aber nicht instanziierbar ist müssen Sie stattdessen die Klasse Temperatur, welche von Messwert eerbt, benutzen, um ihren Container zu füllen. Hierbei tritt das Liskovische Substitutionsprinzip ein!
+
 ## b)
-Entwickeln Sie die zwei Klassen Umrechner und Temperatur zum Umrechnen
-von Maßeinheiten.
+Entwickeln Sie die Klassen Umrechner
 
 Die Klasse Umrechner befindet sich im Pakets tools im Unterpaket umrechnung
 und enthält folgende Klassenmethoden:
@@ -62,13 +73,8 @@ K = C + 273.15
 F = C x 1.8 + 32
 C = (F - 32) ÷ 1.8
 
-Anschließend müssen sie ihre Klassen für die Messwerte erweitern. 
 
-Die Klassen müssen Methoden zum Umrechnen ihrer Messwerte haben, wobei folgende Bedingungen erfüllt werden müssen:
--	Zur Umrechnung soll die Klasse Umrechner genutzt werden
--	Die umgerechneten Daten müssen in einem eigenen Container gespeichert werden
--	Die alten Daten bleiben in jedem Fall vorhanden
- 
+Schreiben sie eine Methode in ihrer Klasse TemperaturMessreihe, welche diesen Umrechner nutzt. 
 
 ## c)
 ### In der Vergangenheit blieben leider öfters Fehler in den Messungen oder Übertragungsfehler unentdeckt, was zu falschen Daten führte. 
@@ -76,7 +82,6 @@ Die Klassen müssen Methoden zum Umrechnen ihrer Messwerte haben, wobei folgende
 ### Deshalb soll eine Klasse MesswertPruefer eingeführt werden. Diese ist in das Tool Paket sinnvoll zu integrieren.
 ### Schreiben sie zuerst ein Interface, das Methodendeklarationen für folgende Kernanforderungen enthält.
 
-(Tipp: Eine Anforderung benötigt eventuell auch mehr als nur eine Methode)
 Es sollen mindestens Folgende Kriterien geprüft werden
 •	Lückenlose Messreihe, d.h. ohne plötzliche Leerstellen im Messwertecontainer 
 •	Alle Werte in möglichen Bereich ihrer Skala. Die Grenzen sollen als Paramter übergeben werden.
@@ -91,5 +96,4 @@ Im Rahmen der Qualitätssicherung müssen alle mögliche Exceptions die auftrete
 Werden.
  
 ### Entscheiden sie selbst welche Ausnahmen auftreten können und welche Maßnahmen für eine stabile Laufzeit am sinnvollsten sind und sichern sie ihren Code bestmöglich ab.
-
 
