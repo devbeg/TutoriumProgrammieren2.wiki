@@ -5,7 +5,7 @@
 ## A:
 Entwickeln Sie die Klassen Messwert,Temperatur und TemperaturMessreihe, sowie ein Enum Skala.
 
-Die Klasse Messwert soll folgende Kriterien erfüllen:
+### Die Klasse Messwert soll folgende Kriterien erfüllen:
 •  Eine Klassenvariable anzahlMesswerte vom Typ int soll die Anzahl der Messwerte
 festhalten.
 
@@ -25,11 +25,11 @@ GregorianCalendar sowie messwertID vom Typ UUID enthalten.
 
 
 
-Das Enum Skala soll die Werte CELSIUS,KELVIN und FAHRENHEIT enthalten.
+### Das Enum Skala soll die Werte CELSIUS,KELVIN und FAHRENHEIT enthalten.
 
 
-Die Klass Temperatur soll von der Klasse Messwert erben und im paket temperaturmessung enthalten sein.
-Sie soll zusätzlich zu den geerbten Methoden und Felder der Oberklasse folgendes enthalten:
+### Die Klass Temperatur soll von der Klasse Messwert erben und im paket temperaturmessung enthalten sein.
+### Sie soll zusätzlich zu den geerbten Methoden und Felder der Oberklasse folgendes enthalten:
 
 * Ein Feld skala vom Typ Skala (nur lesbar)
 * Ein Feld isValidated vom Typ boolean (Les-/Schreibbar) 
