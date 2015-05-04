@@ -23,6 +23,8 @@ GregorianCalendar sowie messwertID vom Typ UUID enthalten.
 
 •  Die Klasse soll das IMesswert Interface implementieren
 
+
+
 Das Enum Skala soll die Werte CELSIUS,KELVIN und FAHRENHEIT enthalten.
 
 
