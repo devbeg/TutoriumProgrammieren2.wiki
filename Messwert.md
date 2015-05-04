@@ -57,7 +57,7 @@ Sie soll folgende Datenfelder und Methoden erhalten:
 Zu beachten: Die geerbte Methode von Messreihe addMesswert(double messwert, GregorianCalendar datum) muss in der Unterklasse implementiert werden. Da die Klasse Messwert aber nicht instanziierbar ist müssen Sie stattdessen die Klasse Temperatur, welche von Messwert eerbt, benutzen, um ihren Container zu füllen. Hierbei tritt das Liskovische Substitutionsprinzip ein!
 
 ## b)
-Entwickeln Sie die Klassen Umrechner
+### Entwickeln Sie die Klassen Umrechner
 
 Die Klasse Umrechner befindet sich im Pakets tools im Unterpaket umrechnung
 und enthält folgende Klassenmethoden:
